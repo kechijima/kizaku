@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+# Windows環境で生成したロックファイルはLinux CIと非互換のためコミットしない
+package-lock.json
 
 # Nuxt build output
 .nuxt/
