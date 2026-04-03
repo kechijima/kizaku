@@ -78,27 +78,39 @@ function createClient(): Client {
 
 export async function fetchAllBooks(): Promise<Book[]> {
   const config = useRuntimeConfig()
+
+  if (!config.notionApiKey) {
+    console.warn('[notion] NOTION_API_KEY is not set. Returning empty book list.')
+    return []
+  }
+
   const notion = createClient()
   const results: PageObjectResponse[] = []
   let cursor: string | undefined
 
-  do {
-    const res = await notion.databases.query({
-      database_id: config.notionDatabaseId,
-      filter: { property: '公開', checkbox: { equals: true } },
-      sorts: [{ property: '発行年月', direction: 'descending' }],
-      start_cursor: cursor,
-      page_size: 100,
-    })
+  try {
+    do {
+      const res = await notion.databases.query({
+        database_id: config.notionDatabaseId,
+        filter: { property: '公開', checkbox: { equals: true } },
+        sorts: [{ property: '発行年月', direction: 'descending' }],
+        start_cursor: cursor,
+        page_size: 100,
+      })
 
-    results.push(
-      ...res.results.filter(
-        (p): p is PageObjectResponse => p.object === 'page' && 'properties' in p,
-      ),
-    )
+      results.push(
+        ...res.results.filter(
+          (p): p is PageObjectResponse => p.object === 'page' && 'properties' in p,
+        ),
+      )
 
-    cursor = res.has_more ? (res.next_cursor ?? undefined) : undefined
-  } while (cursor)
+      cursor = res.has_more ? (res.next_cursor ?? undefined) : undefined
+    } while (cursor)
+  }
+  catch (err) {
+    console.error('[notion] Failed to fetch books:', err)
+    return []
+  }
 
   return results.map(pageToBook)
 }
