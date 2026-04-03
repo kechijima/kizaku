@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-stone-800 bg-stone-50 antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center px-4 py-2 bg-stone-900 text-white text-sm font-medium rounded hover:bg-stone-700 transition-colors;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center px-4 py-2 border border-stone-300 text-stone-700 text-sm font-medium rounded hover:border-stone-500 hover:text-stone-900 transition-colors;
+  }
+
+  .category-badge {
+    @apply inline-block text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+
+  .book-card {
+    @apply bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-stone-100;
+  }
+
+  .container {
+    @apply mx-auto px-4 max-w-6xl;
+  }
+}
